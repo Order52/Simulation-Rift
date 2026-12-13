@@ -15,6 +15,7 @@ pub mod intel;
 pub mod pack;
 pub mod page;
 pub mod pagemodel;
+pub mod phishscan;
 pub mod policy;
 pub mod relay;
 pub mod scan;

@@ -65,3 +65,54 @@ fn legitimate_controls_are_quiet() {
     let noisy: Vec<_> = LEGIT.iter().filter(|u| !flags(u).is_empty()).collect();
     assert!(noisy.is_empty(), "flagged: {noisy:#?}");
 }
+
+mod scanner {
+    use super::{LEGIT, PHISH};
+    use rift_core::phishscan::Scanner;
+    use rift_core::phishscan::score::Classification;
+
+    #[test]
+    fn synthetic_phishing_is_high_risk_without_dns() {
+        let s = Scanner::new();
+        for url in PHISH {
+            let r = s.scan_offline(url);
+            assert!(
+                r.score >= 40 && r.brand.is_some(),
+                "{url}: score {} rules {:?}",
+                r.score,
+                r.rules.iter().map(|x| x.rule).collect::<Vec<_>>()
+            );
+        }
+    }
+
+    #[test]
+    fn controls_are_low_risk_and_recognised_as_official() {
+        let s = Scanner::new();
+        for url in LEGIT {
+            let r = s.scan_offline(url);
+            assert_eq!(r.classification, Classification::LowRisk, "{url}: {r:#?}");
+            // github.com and cloudflare.com: github is a registered brand, cloudflare is not.
+            if let Some(b) = &r.brand {
+                assert!(b.official, "{url}");
+            }
+        }
+    }
+
+    #[test]
+    fn deceptive_shapes() {
+        let s = Scanner::new();
+        let score = |u: &str| s.scan_offline(u).score;
+        assert!(score("https://xn--pypal-4ve.example/") >= 40, "homograph");
+        assert!(score("https://paypal.com@evil.example/") >= 40, "userinfo");
+        assert!(score("http://0x7f000001/paypal/login") >= 40, "hex ip");
+        assert!(
+            score("https://paypal.com.evil.example:8443/") >= 40,
+            "subdomain+port"
+        );
+        // A brand word on an unrelated domain is suspicious, not malicious.
+        let r = s.scan_offline("https://paypal-fan-club.example/");
+        assert!(r.score < 70, "{}", r.score);
+        // The real domain on a platform subdomain is not the brand's.
+        assert!(score("https://paypal.github.io/login") >= 20);
+    }
+}

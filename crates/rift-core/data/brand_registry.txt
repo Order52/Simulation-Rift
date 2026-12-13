@@ -1,0 +1,52 @@
+# Brand registry for the phishing scanner (src/phishscan/brands.rs).
+# One brand per line:  Name | token,token | official-registrable-domain,domain
+# Tokens are lowercase words fake addresses imitate (4+ letters). Official
+# domains are registrable domains (eTLD+1, per the Public Suffix List): only
+# these, and their subdomains, are treated as the brand's own. Add a line to
+# protect another brand; nothing else needs to change.
+PayPal | paypal | paypal.com,paypal.me,paypalobjects.com,paypal.com.au,paypal.co.uk,paypal.de,paypal.fr,paypal.it,paypal.es
+Microsoft | microsoft,office365,microsoft365,outlook,onedrive,sharepoint,hotmail | microsoft.com,microsoftonline.com,office.com,office365.com,microsoft365.com,live.com,outlook.com,hotmail.com,sharepoint.com,onedrive.com,msn.com,bing.com,windows.com,azure.com,xbox.com,skype.com,msauth.net,msftauth.net,microsoftonline-p.com
+Google | google,gmail,youtube | google.com,gmail.com,youtube.com,googleapis.com,gstatic.com,googleusercontent.com,goog.gle,g.co,google.co.uk,google.de,google.fr,google.co.in,google.com.au,withgoogle.com,googlemail.com
+Apple | apple,appleid,icloud | apple.com,apple.com.au,apple.com.cn,icloud.com,me.com,mzstatic.com,cdn-apple.com,apple.co
+Amazon | amazon,amzn | amazon.com,amazon.co.uk,amazon.de,amazon.fr,amazon.it,amazon.es,amazon.ca,amazon.in,amazon.co.jp,amazon.com.au,amazon.com.br,amazonaws.com,amazon.jobs,media-amazon.com,ssl-images-amazon.com,amzn.to,amzn.com,primevideo.com,audible.com
+Facebook | facebook,fb,meta | facebook.com,fb.com,fb.me,fbcdn.net,messenger.com,meta.com,facebook.net,fbsbx.com
+Instagram | instagram | instagram.com,cdninstagram.com,instagr.am
+WhatsApp | whatsapp | whatsapp.com,whatsapp.net,wa.me
+Netflix | netflix | netflix.com,nflxvideo.net,nflximg.net,nflxext.com,nflxso.net
+Binance | binance | binance.com,binance.us,binance.org,bnbstatic.com,binance.charity
+DHL | dhl | dhl.com,dhl.de,dhl.co.uk,dhl.fr,dhl.it,dhl.es,dpdhl.com,dhl.com.au
+Steam | steam,steamcommunity,steampowered | steampowered.com,steamcommunity.com,steamstatic.com,steamgames.com,valvesoftware.com
+Coinbase | coinbase | coinbase.com,coinbase.cloud
+BankOfAmerica | bankofamerica,bofa | bankofamerica.com,bofa.com,merrilledge.com
+Chase | chase,jpmorgan | chase.com,jpmorgan.com,jpmorganchase.com
+WellsFargo | wellsfargo | wellsfargo.com,wf.com
+Citibank | citibank | citi.com,citibank.com,citigroup.com
+HSBC | hsbc | hsbc.com,hsbc.co.uk,hsbc.com.hk
+Barclays | barclays | barclays.com,barclays.co.uk,barclaycard.co.uk
+Lloyds | lloydsbank | lloydsbank.com,lloydsbank.co.uk,lloydsbankinggroup.com
+Santander | santander | santander.com,santander.co.uk,santander.com.br,santanderbank.com
+CapitalOne | capitalone | capitalone.com,capitalone.co.uk
+AmericanExpress | americanexpress,amex | americanexpress.com,amex.com,aexp.com
+Visa | visa | visa.com,visa.co.uk
+Mastercard | mastercard | mastercard.com,mastercard.us
+LinkedIn | linkedin | linkedin.com,licdn.com,lnkd.in
+Twitter | twitter | twitter.com,x.com,t.co,twimg.com
+Dropbox | dropbox | dropbox.com,dropboxapi.com,dropboxusercontent.com
+Adobe | adobe | adobe.com,adobe.io,typekit.net
+DocuSign | docusign | docusign.com,docusign.net
+Yahoo | yahoo | yahoo.com,yahoo.co.jp,yimg.com,ymail.com
+eBay | ebay | ebay.com,ebay.co.uk,ebay.de,ebaystatic.com,ebayimg.com
+FedEx | fedex | fedex.com
+UPS | ups | ups.com
+USPS | usps | usps.com
+RoyalMail | royalmail | royalmail.com
+Roblox | roblox | roblox.com,rbxcdn.com
+Discord | discord | discord.com,discord.gg,discordapp.com,discordapp.net,discord.media
+GitHub | github | github.com,githubusercontent.com,githubassets.com,github.blog,github.dev
+Spotify | spotify | spotify.com,scdn.co,spotifycdn.com
+Telegram | telegram | telegram.org,t.me,telegram.me,telegram.dog,telesco.pe
+Zoom | zoom | zoom.us,zoom.com,zoomgov.com
+Okta | okta | okta.com,oktacdn.com,okta-emea.com
+MetaMask | metamask | metamask.io,consensys.net
+Trezor | trezor | trezor.io
+Ledger | ledger | ledger.com
