@@ -442,6 +442,14 @@ fn brand_in(host: &str, brand: &str) -> Option<Option<&'static str>> {
         .get(..labels.len().saturating_sub(1))
         .unwrap_or_default();
     for label in named {
+        // `microsoft365-login`: digits stuck to the name (a product or
+        // version number) do not make it a different word.
+        let label = label
+            .split('-')
+            .map(|part| part.trim_end_matches(|c: char| c.is_ascii_digit()))
+            .collect::<Vec<_>>()
+            .join("-");
+        let label = label.as_str();
         if format!("-{label}-").contains(&format!("-{brand}-")) {
             return Some(None);
         }
@@ -692,6 +700,15 @@ mod tests {
             "{found:?}"
         );
         assert!(found.iter().any(|f| f.severity() == Severity::Warn));
+    }
+
+    #[test]
+    fn brand_with_a_number_stuck_to_it_is_flagged() {
+        let found = flags("https://paypal365-login.example/verify");
+        assert!(
+            found.iter().any(|f| f.severity() == Severity::Warn),
+            "{found:?}"
+        );
     }
 
     #[test]
