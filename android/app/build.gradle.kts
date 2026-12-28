@@ -117,12 +117,12 @@ apply(from = rootProject.file("notices.gradle.kts"))
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
-    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.13.0")
     // The controller never depends on WebView (§8.4): only the browser app does.
     implementation(project(":bridge"))
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-ktx:1.20.0")
     // UniFFI's Kotlin bindings call the Rust library through JNA.
     implementation("net.java.dev.jna:jna:5.19.1@aar")
     // Extra isolation (§8.9), off unless the user turns it on: Shizuku or Sui
